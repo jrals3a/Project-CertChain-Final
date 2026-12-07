@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Validate chain · CertChain{% endblock title %}
+{% block content %}
+<h1 class="h3 mb-3">Ledger validation</h1>
+{% if is_valid %}
+  <div class="alert alert-success"><strong>Chain is intact.</strong> All {{ blocks|length }} blocks recompute and link correctly.</div>
+{% else %}
+  <div class="alert alert-danger"><strong>Chain broken.</strong><ul class="mb-0">{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul></div>
+{% endif %}
+<table class="table table-sm table-striped bg-white small">
+  <thead><tr><th>#</th><th>Credential</th><th>Previous hash</th><th>Block hash</th><th>Recorded (UTC)</th></tr></thead>
+  <tbody>{% for b in blocks %}
+    <tr><td>{{ b.index }}</td>
+      <td>{% if b.credential %}{{ b.credential.title|truncatechars:40 }}{% else %}<span class="text-muted">(deleted)</span>{% endif %}</td>
+      <td><code>{{ b.previous_hash|truncatechars:16 }}</code></td>
+      <td><code>{{ b.block_hash|truncatechars:16 }}</code></td><td>{{ b.timestamp|date:"M j, Y H:i" }}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endblock content %}

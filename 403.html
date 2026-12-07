@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Not allowed · CertChain{% endblock title %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6">
+  <div class="card border-warning"><div class="card-body text-center py-5">
+    <h1 class="display-6">403</h1>
+    <p class="lead mb-1">This credential belongs to another user.</p>
+    <p class="text-muted">You can only view, edit or delete credentials you own.</p>
+    <a class="btn btn-primary" href="{% url 'credential_list' %}">Go to my credentials</a>
+  </div></div>
+</div></div>
+{% endblock content %}

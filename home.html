@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-5 bg-white border rounded-3 mb-4">
+  <h1 class="display-6">Blockchain-verified academic credentials</h1>
+  <p class="lead">Every credential is fingerprinted with SHA-256 and recorded in a hash-linked ledger, so a changed file or edited record is caught.</p>
+  <p class="text-muted">{{ credential_total }} credential{{ credential_total|pluralize }} recorded in {{ block_total }} block{{ block_total|pluralize }}.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary" href="{% url 'credential_list' %}">My credentials</a>
+    <a class="btn btn-outline-primary" href="{% url 'credential_create' %}">Upload a credential</a>
+  {% else %}
+    <a class="btn btn-primary" href="{% url 'signup' %}">Create a student account</a>
+    <a class="btn btn-outline-primary" href="{% url 'login' %}">Log in</a>
+  {% endif %}
+  <a class="btn btn-outline-secondary" href="{% url 'verify' %}">Verify a document</a>
+  <a class="btn btn-outline-secondary" href="{% url 'chain' %}">Validate the chain</a>
+</div>
+<div class="row g-3">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">1. Register</h2>
+    <p class="mb-0">Students upload a certificate or transcript. The app hashes the file and appends a block that stores the previous block’s hash.</p>
+  </div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">2. Verify</h2>
+    <p class="mb-0">Employers and schools, with no account, upload a file or paste a hash and get <em>Valid</em> or <em>Not found</em>.</p>
+  </div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">3. Validate the chain</h2>
+    <p class="mb-0">One page recomputes every hash to prove the ledger has not been altered.</p>
+  </div></div></div>
+</div>
+{% endblock content %}

@@ -1,0 +1,4 @@
+{% if credential.block %}
+  {% if credential.is_ledger_intact %}<span class="badge text-bg-success">Intact · Block #{{ credential.block.index }}</span>
+  {% else %}<span class="badge text-bg-danger">Changed since recorded · Block #{{ credential.block.index }}</span>{% endif %}
+{% else %}<span class="badge text-bg-secondary">No block</span>{% endif %}
